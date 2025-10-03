@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  nestjs:
+    build: .
+    ports:
+      - "3010:3010"
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: "postgresql://ivan:secret@postgres:5432/mydb?schema=public"
+
+  postgres:
+    image: us-docker.pkg.dev/cloudrun/container/postgres:15
+    environment:
+      POSTGRES_USER: ivan
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: mydb
+    ports:
+      - "5432:5432"
